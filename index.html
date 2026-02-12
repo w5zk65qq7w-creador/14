@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para mi Niña Linda</title>
+    <style>
+        :root {
+            --rapunzel: #7B2CBF;
+            --stitch: #0077B6;
+            --snoopy: #E63946;
+            --gold: #FFD700;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            font-family: 'Arial', sans-serif;
+            background: #1a1a1a;
+            overflow: hidden; /* Evita que la página rebote */
+        }
+
+        .container {
+            width: 100%; height: 100%;
+            position: relative;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%; height: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px;
+            padding-top: 40px;
+            overflow-y: auto; /* Permite leer el texto si es largo */
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .active { display: flex; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Estilos de Textos */
+        .text-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            color: #333;
+            line-height: 1.6;
+            font-size: 1rem;
+            margin: 20px 0;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h2 { margin-top: 0; font-size: 1.4rem; }
+
+        /* Juego 1: Sol Táctil */
+        .sun-game {
+            width: 250px; height: 250px;
+            border: 3px dashed var(--gold);
+            border-radius: 50%;
+            position: relative;
+            background: #2d004d;
+            margin-bottom: 20px;
+        }
+        .dot {
+            width: 30px; height: 30px;
+            background: var(--gold);
+            border-radius: 50%;
+            position: absolute;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; color: #000; font-weight: bold;
+        }
+
+        /* Botones */
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            flex-shrink: 0;
+        }
+
+        /* Decoración */
+        .header-icon { font-size: 40px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div id="p1" class="page active" style="background: #2d004d; color: white;">
+        <div class="header-icon">☀️</div>
+        <h2>Toca todos los puntos para encender mi sol</h2>
+        <div class="sun-game" id="sunGame">
+            <div class="dot" style="top:10%; left:45%;" onclick="collect(this)">1</div>
+            <div class="dot" style="top:25%; left:80%;" onclick="collect(this)">2</div>
+            <div class="dot" style="top:70%; left:80%;" onclick="collect(this)">3</div>
+            <div class="dot" style="bottom:10%; left:45%;" onclick="collect(this)">4</div>
+            <div class="dot" style="top:70%; left:10%;" onclick="collect(this)">5</div>
+            <div class="dot" style="top:25%; left:10%;" onclick="collect(this)">6</div>
+        </div>
+        <p id="sunMsg">Faltan puntos por tocar...</p>
+        <button id="btn1" style="display:none;" onclick="next(2)">Ver mensaje de Rapunzel ✨</button>
+    </div>
+
+    <div id="p2" class="page" style="background: var(--rapunzel); color: white;">
+        <div class="header-icon">🦎</div>
+        <h2>Mi Princesa</h2>
+        <div class="text-card" style="border: 4px solid var(--gold);">
+            Mi amor, hoy 14 de febrero quiero agradecerte por haberme dado la oportunidad de amarte, así esta tuviera cosas muy malas y tuvieras que vivir un infierno que espero no vuelva a pasar. Eres una mujer súper linda que me tiene re enamorada y cada vez me enamora más; tus ojos, sonrisa, labios, risa, voz, cuerpo... en sí, todo de ti me encanta, me fascina y estoy re orgullosa de quién eres, así seas un poquito loca (que eso me gusta mucho, en serio). Quiero ser esa persona que te acompañe en tus sueños, triunfos y pérdidas; esa persona que te abrace y se quede contigo, así sea con una venda en los ojos, hasta que tus lágrimas paren y te calmes. No quiero obligarte a nada, solo quiero darte todo lo que pueda y lograr nuestros planes.
+        </div>
+        <button onclick="next(3)">Ir a surfear con Stitch 🏄‍♀️</button>
+    </div>
+
+    <div id="p3" class="page" style="background: var(--stitch); color: white;">
+        <div class="header-icon">🌺</div>
+        <h2>¡No dejes que se caiga!</h2>
+        <p>Mantén presionado el círculo naranja para equilibrar</p>
+        <div id="surfArea" style="width:250px; height:100px; background:#81d4fa; border-radius:50px; display:flex; align-items:center; justify-content:center;">
+             <div id="ball" style="width:60px; height:60px; background:orange; border-radius:50%; border:3px solid white; transition: 0.2s;" ontouchstart="winSurf()"></div>
+        </div>
+        <p id="surfMsg">Toca la tabla naranja...</p>
+        <button id="btn2" style="display:none;" onclick="next(4)">Ver mensaje de Stitch 🌴</button>
+    </div>
+
+    <div id="p4" class="page" style="background: #e1f5fe; color: #0077B6;">
+        <div class="header-icon">🔵</div>
+        <h2>¡Ohana!</h2>
+        <div class="text-card" style="border: 4px solid var(--stitch);">
+            ¡Vidaaaaa! ¡Te amoooo mutoooo! Y mira que recordé que no sabes surfear, que te acuestas en la tablita y, según sé, tu papá te empuja jajajajajaja. Pero bueno, mi niña, ese no es el caso. Esta página es para recordarte que, a pesar de esos tres años, nunca dejé de amarte ni de recordar todos nuestros momentos juntas, tanto en mi banca como por toda la unidad. Espero tener muchos más porque quiero hacerte feliz, súper ultra mega feliz, ya que tu sonrisa siempre me da energía. Es más, solo estar contigo hablando o cualquier cosa me da mucha energía; para mí eres la diosa de todo el mundo o, por lo menos, de mi mundo, en el cual eres la musa de más de 165 poemas, creo, y también de dibujos, canciones y mucho más. Eres mi creatividad, mi mundo y mi felicidad.
+        </div>
+        <button onclick="next(5)">Jugar F1 con Snoopy 🏎️</button>
+    </div>
+
+    <div id="p5" class="page" style="background: #f8f9fa;">
+        <div class="header-icon">🏎️</div>
+        <h2>¡Llega a la meta!</h2>
+        <p>Toca el carrito rojo 3 veces rápido</p>
+        <div id="car" style="width:60px; height:100px; background:red; border-radius:10px; border:4px solid black; margin: 20px;" onclick="driveCar()"></div>
+        <button id="btn3" style="display:none;" onclick="next(6)">Ver mensaje final 🐾</button>
+    </div>
+
+    <div id="p6" class="page" style="background: white; color: #333;">
+        <div class="header-icon">🏠</div>
+        <h2>Mi Amor</h2>
+        <div class="text-card" style="border: 4px solid var(--snoopy);">
+            Buenoooo, para que no te me estreses leyendo porque... ¡sí! Para finalizar, mi amorrrrr, sé que no te puedo dar rosas o sacarte por el momento, pero sueño con hacerlo, con llegar a la casita con un montón de regalos. Sé que te daría pena, pero me gustaría mucho ya que siento que mereces eso y muchoooo mássss, porque para mí tú mereces el mundo entero y yo, a pesar de lo que cueste, te lo daré todo. Y no te prometo la luna... bueno, ¡quizás sí! Lo que sí te aseguro es una vida llena de locuras, risas, buenos momentos y detalles súper lindos. Sabes que mi manera de amar es rara y sé que te va a dar pena en muchas ocasiones, pero amor, yo a vos te quiero dar todo lo que mereces y mucho mássss. ¡Ti amooooo!
+        </div>
+        <button onclick="next(7)">Terminar ❤️</button>
+    </div>
+
+    <div id="p7" class="page" style="background: #ffcdd2; justify-content: center;">
+        <div class="heart" style="font-size: 80px; animation: pulse 1s infinite;">❤️</div>
+        <div class="text-card" style="background: none; box-shadow: none; font-weight: bold; font-size: 1.4rem;">
+            “Te extraño muchoooo, ya quiero tenerte en mis brazos, abrazarte y darte muchos besitos.”
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function next(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('p' + id).classList.add('active');
+        window.scrollTo(0,0);
+    }
+
+    // Juego 1
+    let dotsCollected = 0;
+    function collect(el) {
+        el.style.background = "white";
+        el.style.boxShadow = "0 0 20px gold";
+        el.innerText = "✨";
+        dotsCollected++;
+        if(dotsCollected >= 6) {
+            document.getElementById('sunMsg').innerText = "¡Sol completado!";
+            document.getElementById('btn1').style.display = "block";
+        }
+    }
+
+    // Juego 2
+    function winSurf() {
+        document.getElementById('surfMsg').innerText = "¡Equilibrio perfecto!";
+        document.getElementById('ball').style.transform = "scale(1.2)";
+        document.getElementById('btn2').style.display = "block";
+    }
+
+    // Juego 3
+    let taps = 0;
+    function driveCar() {
+        taps++;
+        document.getElementById('car').style.transform = `translateY(-${taps * 30}px)`;
+        if(taps >= 3) {
+            document.getElementById('btn3').style.display = "block";
+        }
+    }
+</script>
+
+<style>
+    @keyframes pulse { 0% {transform: scale(1);} 50% {transform: scale(1.1);} 100% {transform: scale(1);} }
+</style>
+
+</body>
+</html>
